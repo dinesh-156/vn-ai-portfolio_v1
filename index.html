@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinnesh Narrula — AI Projects & Finance Automation</title>
+  <meta name="description" content="Finance Director & AI Practitioner — showcasing automation tools, finance dashboards, and AI-assisted workflows built by Vinnesh Narrula, CA · CPA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════
+       DESIGN TOKENS
+    ═══════════════════════════════════════ */
+    :root {
+      --navy:        #0B1E3D;
+      --navy-mid:    #152E58;
+      --blue:        #1A4480;
+      --blue-mid:    #1F5BA8;
+      --teal:        #0D6B72;
+      --teal-light:  #e6f3f4;
+      --gold:        #B8962E;
+      --gold-light:  #faf0d7;
+      --gold-bright: #D4A93A;
+      --white:       #ffffff;
+      --off-white:   #F4F7FB;
+      --text:        #111827;
+      --text-muted:  #4B5C74;
+      --border:      #D9E3EF;
+      --card-shadow: 0 2px 20px rgba(10,30,60,0.09);
+      --card-hover:  0 10px 40px rgba(10,30,60,0.16);
+    }
+
+    /* ═══════════════════════════════════════
+       BASE RESET
+    ═══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ═══════════════════════════════════════
+       STICKY NAV
+    ═══════════════════════════════════════ */
+    .nav {
+      background: rgba(11,30,61,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      padding: 0 32px;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .nav-logo-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, #D4A93A 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.18s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--white); text-decoration: none; }
+
+    /* ═══════════════════════════════════════
+       HERO — PREMIUM FINANCE BLUE
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 0;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Large diagonal split: navy left / blue right */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg,
+          #0B1E3D 0%,
+          #0E2348 30%,
+          #152E58 55%,
+          #1A4480 80%,
+          #1F5BA8 100%
+        );
+    }
+
+    /* Grid overlay — finance / blueprint feel */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Gold accent bar — left edge */
+    .hero-accent-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--gold) 0%, #D4A93A 50%, transparent 100%);
+    }
+
+    /* Glowing orb — top right */
+    .hero-orb {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31,91,168,0.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Orb bottom left */
+    .hero-orb-2 {
+      position: absolute;
+      bottom: -120px;
+      left: -60px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(13,107,114,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 88px 32px 80px;
+      width: 100%;
+    }
+
+    /* Availability banner — live status */
+    .hero-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 14px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(16,185,129,0.06));
+      border: 1px solid rgba(52,211,153,0.35);
+      margin-bottom: 22px;
+      backdrop-filter: blur(4px);
+    }
+    .avail-pulse {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      box-shadow: 0 0 0 0 rgba(52,211,153,0.7);
+      animation: pulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(52,211,153,0.7); }
+      70%  { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+      100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); }
+    }
+    .avail-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #A7F3D0;
+    }
+
+    .hero-subline {
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.55);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* Small eyebrow label */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .hero-eyebrow-line {
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .hero-eyebrow span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #8BBFE8;
+    }
+
+    .hero-role {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+    .hero-role strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* Credential pills */
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 44px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 24px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.85);
+      backdrop-filter: blur(4px);
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .pill.gold-pill {
+      background: rgba(184,150,46,0.15);
+      border-color: rgba(184,150,46,0.4);
+      color: #f0d98a;
+    }
+
+    /* CTA row */
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #C8A030 100%);
+      color: #1a0d00;
+      box-shadow: 0 4px 16px rgba(184,150,46,0.35);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(184,150,46,0.45);
+      text-decoration: none;
+      color: #1a0d00;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.9);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════
+       STAT STRIP — WHITE ON NAVY BORDER
+    ═══════════════════════════════════════ */
+    .stat-strip {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+    }
+    .stat-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      divide-x: 1px solid var(--border);
+    }
+    .stat-item {
+      padding: 32px 28px;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-num span { font-size: 1.4rem; color: var(--gold); font-weight: 700; }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ═══════════════════════════════════════
+       LAYOUT HELPERS
+    ═══════════════════════════════════════ */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 80px 0; }
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-eyebrow-line {
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .section-eyebrow span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+    .section-desc {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      max-width: 620px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    /* ═══════════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════════ */
+    .projects { background: var(--off-white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      box-shadow: var(--card-hover);
+      transform: translateY(-4px);
+      border-color: #b8c8df;
+    }
+    .card-top-bar { height: 4px; }
+    .bar-blue  { background: linear-gradient(90deg, var(--navy), var(--blue-mid)); }
+    .bar-gold  { background: linear-gradient(90deg, var(--gold), #D4A93A); }
+    .bar-teal  { background: linear-gradient(90deg, var(--teal), #1a9aa2); }
+    .bar-mixed { background: linear-gradient(90deg, var(--navy), var(--blue-mid), var(--gold)); }
+
+    .card-body { padding: 28px; flex: 1; }
+    .card-icon-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ci-blue  { background: #EBF2FF; }
+    .ci-gold  { background: var(--gold-light); }
+    .ci-teal  { background: var(--teal-light); }
+    .ci-navy  { background: #E8EDF5; }
+    .card-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: #EBF2FF;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .card-badge.gb { background: var(--gold-light); color: #7a5e00; }
+    .card-badge.gt { background: var(--teal-light); color: #094d52; }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.72;
+      margin-bottom: 16px;
+    }
+    .card-highlight {
+      background: #F0F5FF;
+      border-left: 3px solid var(--blue-mid);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin-bottom: 0;
+    }
+    .card-highlight p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .card-highlight strong { color: var(--blue); }
+    .card-footer {
+      padding: 14px 28px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      background: #FAFCFF;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 5px;
+    }
+    .tag-blue { background: #EBF2FF; color: var(--blue); }
+    .tag-gold { background: var(--gold-light); color: #7a5e00; }
+    .tag-navy { background: #E8EDF5; color: var(--navy); }
+    .tag-teal { background: var(--teal-light); color: var(--teal); }
+
+    /* ═══════════════════════════════════════
+       SKILLS
+    ═══════════════════════════════════════ */
+    .skills { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .skill-group-box {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--blue);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #D5E2F5;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+    }
+    .chip-ai {
+      background: linear-gradient(135deg, #EBF5FF, #F0FBF0);
+      border-color: #A8D5C0;
+      color: #0A4A2A;
+      font-weight: 600;
+    }
+
+    /* Industries strip */
+    .industries {
+      background: var(--navy);
+      padding: 44px 0;
+    }
+    .industries-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .industries-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .ind-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(255,255,255,0.82);
+    }
+    .ind-pill span { font-size: 14px; }
+
+    /* ═══════════════════════════════════════
+       PROOF / BACKGROUND
+    ═══════════════════════════════════════ */
+    .proof { background: var(--off-white); }
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--blue), var(--gold));
+      border-radius: 2px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -34px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,68,128,0.15);
+    }
+    .tl-dot.gold { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,150,46,0.15); }
+    .tl-year {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--blue);
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .tl-year.gy { background: var(--gold); color: #1a0d00; }
+    .tl-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .tl-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════
+       CERTIFICATIONS
+    ═══════════════════════════════════════ */
+    .certs { background: var(--white); }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .cert-card {
+      position: relative;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 22px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      overflow: hidden;
+    }
+    .cert-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow);
+      border-color: #b8c8df;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gold);
+    }
+    .cert-card.blue-edge::before { background: var(--blue); }
+    .cert-card.teal-edge::before { background: var(--teal); }
+    .cert-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--gold-light);
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .cert-card.blue-edge .cert-seal { background: #EBF2FF; color: var(--blue); }
+    .cert-card.teal-edge .cert-seal { background: var(--teal-light); color: var(--teal); }
+    .cert-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+    .cert-issuer {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .cert-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cert-card.blue-edge .cert-meta { color: var(--blue); }
+    .cert-card.teal-edge .cert-meta { color: var(--teal); }
+
+    @media (max-width: 860px) {
+      .certs-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════
+       CONTACT / CTA — REDESIGNED
+    ═══════════════════════════════════════ */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, var(--blue) 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 88px 32px;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31,91,168,0.30) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* Gold top bar */
+    .cta-inner::before {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-inner h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .cta-inner p {
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.7;
+      margin-bottom: 44px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Availability cards */
+    .avail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .avail-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: left;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s;
+    }
+    .avail-card:hover { background: rgba(255,255,255,0.12); }
+    .avail-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .avail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 5px;
+    }
+    .avail-value {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.45;
+    }
+
+    /* CTA availability badge */
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 14px;
+      border-radius: 100px;
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.35);
+      margin-bottom: 24px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #A7F3D0;
+    }
+
+    /* Offers grid — 3 services */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+    .offer-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 26px 22px;
+      backdrop-filter: blur(4px);
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), #D4A93A);
+    }
+    .offer-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(184,150,46,0.45);
+    }
+    .offer-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .offer-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .offer-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .offer-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(184,150,46,0.14);
+      border: 1px solid rgba(184,150,46,0.3);
+    }
+
+    /* Trust strip under buttons */
+    .cta-trust {
+      margin-top: 36px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.01em;
+    }
+    .trust-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(52,211,153,0.18);
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* CTA buttons row */
+    .cta-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: linear-gradient(135deg, var(--gold) 0%, #C8A030 100%);
+      color: #1a0d00;
+      border: none;
+      box-shadow: 0 4px 18px rgba(184,150,46,0.38);
+      letter-spacing: 0.01em;
+    }
+    .btn-cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(184,150,46,0.5);
+      text-decoration: none;
+      color: #1a0d00;
+    }
+    .btn-cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.28);
+      color: rgba(255,255,255,0.88);
+      letter-spacing: 0.01em;
+    }
+    .btn-cta-ghost:hover {
+      background: rgba(255,255,255,0.09);
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════ */
+    footer {
+      background: #060F1F;
+      padding: 24px 32px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer span {
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.35);
+    }
+    footer strong { color: rgba(255,255,255,0.6); }
+    .footer-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ═══════════════════════════════════════
+       BOOKING MODAL
+    ═══════════════════════════════════════ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 31, 0.68);
+      backdrop-filter: blur(6px);
+      z-index: 500;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeOverlay 0.2s ease;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    .modal {
+      background: var(--white);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: 0 24px 64px rgba(10,30,60,0.35);
+      overflow: hidden;
+      position: relative;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      padding: 26px 28px 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: var(--white);
+      position: relative;
+    }
+    .modal-head::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), #D4A93A);
+    }
+    .modal-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .modal-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .modal h3 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .modal-sub {
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.55;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .modal-close:hover {
+      background: rgba(255,255,255,0.18);
+      transform: rotate(90deg);
+    }
+    .modal-body {
+      padding: 24px 28px 28px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .field label .req { color: #c0392b; }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="date"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(31,91,168,0.12);
+    }
+    .field textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot-btn {
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .slot-btn:hover {
+      border-color: var(--blue-mid);
+      background: #EBF2FF;
+    }
+    .slot-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* Inline calendar (appointment-setter picker) */
+    .cal-picker {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--white);
+      padding: 12px 12px 14px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cal-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+    }
+    .cal-nav {
+      display: flex;
+      gap: 6px;
+    }
+    .cal-nav button {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--off-white);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .cal-nav button:hover:not(:disabled) {
+      border-color: var(--blue-mid);
+      background: #EBF2FF;
+    }
+    .cal-nav button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .cal-dow {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .cal-dow span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 0;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--off-white);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cal-day:hover:not(.disabled):not(.active) {
+      border-color: var(--blue-mid);
+      background: #EBF2FF;
+    }
+    .cal-day.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .cal-day.today:not(.active) {
+      box-shadow: inset 0 0 0 1px var(--gold);
+    }
+    .cal-day.disabled {
+      color: #B8C2CF;
+      background: transparent;
+      cursor: not-allowed;
+    }
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cal-selected {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+    .cal-selected b { color: var(--navy); }
+    .tz-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+    .bot-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .modal-submit {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a0d00;
+      background: linear-gradient(135deg, var(--gold) 0%, #C8A030 100%);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(184,150,46,0.35);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      letter-spacing: 0.01em;
+      margin-top: 6px;
+    }
+    .modal-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(184,150,46,0.45);
+    }
+    .modal-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    .modal-footnote {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .form-error {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #c0392b;
+      padding: 8px 12px;
+      background: #fdecea;
+      border-radius: 6px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+
+    /* Success view */
+    .modal-success {
+      padding: 36px 28px 32px;
+      text-align: center;
+      display: none;
+    }
+    .modal-success.show { display: block; }
+    .success-check {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(16,185,129,0.32);
+    }
+    .modal-success h4 {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+    .modal-success p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .summary-box {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+      font-size: 13px;
+    }
+    .summary-row + .summary-row {
+      border-top: 1px dashed var(--border);
+    }
+    .summary-row b {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .summary-row span {
+      color: var(--navy);
+      font-weight: 600;
+      text-align: right;
+    }
+    .cal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cal-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .cal-btn:hover {
+      border-color: var(--blue-mid);
+      background: #F0F5FF;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .success-done {
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .success-done:hover { background: var(--blue); }
+
+    @media (max-width: 560px) {
+      .field-row { grid-template-columns: 1fr; }
+      .slot-grid { grid-template-columns: repeat(3, 1fr); }
+      .cal-btns  { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════════════ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* ═══════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════ */
+    @media (max-width: 860px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid   { grid-template-columns: 1fr; }
+      .stat-inner    { grid-template-columns: 1fr 1fr; }
+      .avail-grid    { grid-template-columns: 1fr; }
+      .offers-grid   { grid-template-columns: 1fr; }
+      .nav-links     { display: none; }
+    }
+    @media (max-width: 560px) {
+      .hero-content  { padding: 64px 20px 60px; }
+      section        { padding: 56px 0; }
+      .container     { padding: 0 20px; }
+      .stat-inner    { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NETLIFY FORMS — BUILD-TIME DETECTION
+     (Hidden skeleton so Netlify registers the form at deploy)
+══════════════════════════════════════════════ -->
+<form name="discovery-call" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="discovery-call" />
+  <input name="bot-field" />
+  <input name="name" />
+  <input name="email" />
+  <input name="phone" required />
+  <input name="company" />
+  <input name="role" />
+  <input name="preferred_date" />
+  <input name="preferred_time" />
+  <input name="timezone" />
+  <input name="topic" />
+  <textarea name="notes"></textarea>
+</form>
+
+<!-- ══════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-dot">VN</div>
+      Vinnesh Narrula &nbsp;·&nbsp; AI &amp; Finance
+    </div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent-bar"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-availability">
+      <span class="avail-pulse"></span>
+      <span class="avail-text">Open to AI Consulting &amp; Coaching Opportunities</span>
+    </div>
+
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Finance Director &amp; AI Practitioner</span>
+    </div>
+
+    <h1>Vinnesh Narrula<br><em>CA · CPA</em></h1>
+
+    <p class="hero-role">
+      <strong>Finance Director · Head of Finance · Head of FP&amp;A</strong><br>
+      20+ years of commercial finance leadership — now augmented with AI.
+    </p>
+
+    <div class="hero-pills">
+      <span class="pill gold-pill"><span class="pill-dot"></span>Chartered Accountant (ICAI)</span>
+      <span class="pill gold-pill"><span class="pill-dot"></span>CPA Australia</span>
+      <span class="pill"><span class="pill-dot"></span>FMCG · Manufacturing · Real Estate</span>
+      <span class="pill"><span class="pill-dot"></span>Regulated &amp; Public Sector</span>
+      <span class="pill"><span class="pill-dot"></span>Multi-entity · Multi-jurisdiction</span>
+      <span class="pill"><span class="pill-dot"></span>Melbourne, VIC</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#" data-open-booking class="btn btn-gold">Book a Discovery Call →</a>
+      <a href="#projects" class="btn btn-ghost">See the Work ↓</a>
+    </div>
+
+    <p class="hero-subline">
+      Finance leaders — let's turn your reporting cycle, risk analysis, or commercial decisions
+      into an AI-assisted workflow. Free 30-minute intro call.
+    </p>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     STAT STRIP
+══════════════════════════════════════════════ -->
+<div class="stat-strip">
+  <div class="stat-inner">
+    <div class="stat-item fade-in">
+      <div class="stat-num">20<span>+</span></div>
+      <div class="stat-label">Years of finance leadership across corporate, FMCG, real estate &amp; regulated environments</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay">
+      <div class="stat-num">5</div>
+      <div class="stat-label">AI tools applied in daily practice — Claude, Cursor, Replit, Emergent, Perplexity</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay-2">
+      <div class="stat-num">3</div>
+      <div class="stat-label">ERP implementations delivered — SAP ByDesign ×2 and Oracle Hyperion — across multi-entity structures</div>
+    </div>
+    <div class="stat-item fade-in fade-in-delay-3">
+      <div class="stat-num">$<span>500K</span></div>
+      <div class="stat-label">Overhead savings delivered through finance transformation at V-ZUG APAC alone</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     INDUSTRIES STRIP
+══════════════════════════════════════════════ -->
+<div class="industries">
+  <div class="industries-inner">
+    <span class="industries-label">Sector Experience</span>
+    <span class="ind-pill"><span>🏭</span> FMCG &amp; Manufacturing</span>
+    <span class="ind-pill"><span>🏗</span> Real Estate &amp; Property</span>
+    <span class="ind-pill"><span>🏛</span> Government &amp; Public Sector</span>
+    <span class="ind-pill"><span>🎓</span> Education &amp; Regulated</span>
+    <span class="ind-pill"><span>🏦</span> Banking &amp; Financial Services</span>
+    <span class="ind-pill"><span>💊</span> Healthcare</span>
+    <span class="ind-pill"><span>⚙️</span> Infrastructure</span>
+    <span class="ind-pill"><span>💼</span> Professional Services</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════════════ -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>AI Projects &amp; Proof of Work</span>
+    </div>
+    <h2 class="section-title">What I've Actually Built</h2>
+    <p class="section-desc">Self-directed projects built outside of formal employment — demonstrating applied AI capability in a finance context, not theoretical fluency.</p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 — FINANCE AUTOMATION (moved first) -->
+      <div class="card fade-in">
+        <div class="card-top-bar bar-gold"></div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon ci-gold">📊</div>
+            <span class="card-badge gb">Finance Analytics</span>
+          </div>
+          <h3>Finance Automation Workflows &amp; Dashboards</h3>
+          <p>A suite of finance automation scripts and analytical dashboards built using AI-assisted coding in Cursor and Python. These tools automate repetitive financial data tasks, accelerate management reporting, and make financial intelligence more accessible to non-finance stakeholders.</p>
+          <div class="card-highlight">
+            <p><strong>Applications built:</strong> Automated data processing and categorisation scripts, variance analysis tools, management reporting pack generators, and Power BI dashboard frameworks structured around commercial decision-making — not just data display.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="tag tag-blue">Python</span>
+          <span class="tag tag-blue">Power BI</span>
+          <span class="tag tag-navy">Cursor</span>
+          <span class="tag tag-gold">Workflow Automation</span>
+          <span class="tag tag-gold">Finance Analytics</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 — VIBE CODED APPS (moved up) -->
+      <div class="card fade-in fade-in-delay">
+        <div class="card-top-bar bar-teal"></div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon ci-teal">📱</div>
+            <span class="card-badge gt">App Development</span>
+          </div>
+          <h3>Vibe-Coded Mobile &amp; Web Application Prototypes</h3>
+          <p>Used Replit and Emergent to prototype and deploy functional mobile and web applications — demonstrating the ability to take an idea from concept to working product without a traditional software development background.</p>
+          <div class="card-highlight">
+            <p><strong>Approach:</strong> Described the application's intent and logic in plain language, used AI tools to generate the underlying code, iterated rapidly on the working product. Proof that a finance professional can build deployable software without waiting for IT — compressing the time from idea to prototype from weeks to an afternoon.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="tag tag-teal">Replit</span>
+          <span class="tag tag-teal">Emergent</span>
+          <span class="tag tag-gold">Vibe Coding</span>
+          <span class="tag tag-gold">Rapid Prototyping</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 — AI RESEARCH WORKFLOWS -->
+      <div class="card fade-in">
+        <div class="card-top-bar bar-mixed"></div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon ci-navy">🔍</div>
+            <span class="card-badge">Research Workflows</span>
+          </div>
+          <h3>AI-Assisted Financial Research &amp; Analysis Workflows</h3>
+          <p>Built a personal operating system for financial research, regulatory analysis, and management commentary using Perplexity and Claude. What previously required 2–3 hours of document review and synthesis now runs in 15–20 minutes.</p>
+          <div class="card-highlight">
+            <p><strong>Use cases in production:</strong> Financial risk synthesis and early-warning research, regulatory landscape monitoring, scenario commentary and sensitivity narrative, board paper and executive summary drafting, market intelligence for commercial decisions. Backed by a structured prompt library calibrated for finance outputs.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="tag tag-blue">Perplexity AI</span>
+          <span class="tag tag-navy">Claude</span>
+          <span class="tag tag-gold">Prompt Engineering</span>
+          <span class="tag tag-gold">Financial Research</span>
+        </div>
+      </div>
+
+      <!-- PROJECT 4 — AUTOMATED JOB APPLICATION (moved to last) -->
+      <div class="card fade-in fade-in-delay">
+        <div class="card-top-bar bar-blue"></div>
+        <div class="card-body">
+          <div class="card-icon-row">
+            <div class="card-icon ci-blue">🤖</div>
+            <span class="card-badge">Workflow Automation</span>
+          </div>
+          <h3>Automated Job Application Pipeline</h3>
+          <p>Built a multi-stage system that automates the entire executive job search process — from sourcing and scoring roles through to generating tailored, print-ready application documents. The system processes 20+ roles simultaneously without manual intervention.</p>
+          <div class="card-highlight">
+            <p><strong>What it does:</strong> Scores each role on a 100-point Fit Score Framework across 6 categories (seniority, domain, sector, qualifications, location, salary). Generates a role-tailored resume (.docx) and a 2-page executive narrative cover letter for every shortlisted role. Maintains a live job database with scoring breakdowns and application tracking.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="tag tag-blue">Python</span>
+          <span class="tag tag-blue">Node.js</span>
+          <span class="tag tag-navy">Claude API</span>
+          <span class="tag tag-gold">100-pt Scoring</span>
+          <span class="tag tag-gold">Docx Generation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SKILLS
+══════════════════════════════════════════════ -->
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Technical Proficiency</span>
+    </div>
+    <h2 class="section-title">Tools &amp; Technologies</h2>
+    <p class="section-desc">Finance expertise and AI tools applied together — the combination is what creates commercial value.</p>
+
+    <div class="skills-grid">
+      <div class="skill-group-box fade-in">
+        <div class="skill-group-title">AI &amp; Automation</div>
+        <div class="skill-tags">
+          <span class="chip chip-ai">Claude (Anthropic)</span>
+          <span class="chip chip-ai">Cursor</span>
+          <span class="chip chip-ai">Replit</span>
+          <span class="chip chip-ai">Emergent</span>
+          <span class="chip chip-ai">Perplexity AI</span>
+          <span class="chip chip-ai">GitHub Copilot</span>
+          <span class="chip chip-ai">Prompt Engineering</span>
+          <span class="chip chip-ai">Workflow Automation</span>
+        </div>
+      </div>
+      <div class="skill-group-box fade-in fade-in-delay">
+        <div class="skill-group-title">Development &amp; Data</div>
+        <div class="skill-tags">
+          <span class="chip">Python</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">Excel Advanced</span>
+          <span class="chip">JSON / CSV Pipelines</span>
+          <span class="chip">HTML / CSS</span>
+        </div>
+      </div>
+      <div class="skill-group-box fade-in fade-in-delay-2">
+        <div class="skill-group-title">Finance Systems</div>
+        <div class="skill-tags">
+          <span class="chip">SAP Business ByDesign</span>
+          <span class="chip">Oracle Hyperion</span>
+          <span class="chip">ERP Implementation</span>
+          <span class="chip">Financial Modelling</span>
+          <span class="chip">FP&amp;A</span>
+          <span class="chip">Management Reporting</span>
+          <span class="chip">IFRS / AASB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     BACKGROUND / PROOF
+══════════════════════════════════════════════ -->
+<section class="proof" id="background">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Finance Track Record</span>
+    </div>
+    <h2 class="section-title">Where the Expertise Comes From</h2>
+    <p class="section-desc">The AI consulting and projects are underpinned and driven by two decades of commercial and financial systems implementation experience, delivered across demanding, multi-entity environments.</p>
+
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-dot"></div>
+        <span class="tl-year">2021 – Present</span>
+        <div class="tl-title">Assistant Director, Sector Finance &amp; Risk — TEQSA (Australian Federal Regulator)</div>
+        <div class="tl-desc">Executive-grade financial viability intelligence, automated risk modelling, Power BI dashboards replacing a 5–6 week backwards-looking reporting cycle. 30% reduction in analytical effort. Direct advisory to executive leadership and audit committee. Power BI dashboards and early-warning financial risk models delivered to executive and board level.</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-dot"></div>
+        <span class="tl-year">2020 – 2021</span>
+        <div class="tl-title">Commercial Finance Manager — Beston Global Food Company (ASX-listed FMCG)</div>
+        <div class="tl-desc">SAP Business ByDesign + Power BI integration delivering 40% reporting turnaround reduction and 30% sustained profit margin improvement. SKU-level profitability modelling that directly changed how contracts were negotiated and production runs were prioritised.</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-dot"></div>
+        <span class="tl-year">2016 – 2020</span>
+        <div class="tl-title">Head of Finance, APAC — V-ZUG Australia (Swiss Precision Manufacturing)</div>
+        <div class="tl-desc">End-to-end APAC finance function — statutory reporting, FP&amp;A, working capital, compliance, audit. SAP Business ByDesign implementation delivering A$500k in overhead savings. Employee of the Year for governance and audit excellence across a multi-entity, multi-jurisdiction regional structure.</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-dot"></div>
+        <span class="tl-year">2013 – 2016</span>
+        <div class="tl-title">Finance Manager — Emaar Properties PJSC (Multi-Billion Dollar DFM-Listed Real Estate)</div>
+        <div class="tl-desc">Oracle Hyperion implementation across multiple international subsidiaries — 900+ hours annual efficiency savings. Board and Investment Committee partner on capital allocation and financial risk across major development decisions. IFRS + US GAAP consolidated portfolio across 8 subsidiaries.</div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-dot gold"></div>
+        <span class="tl-year gy">Qualifications</span>
+        <div class="tl-title">CA (ICAI, 2004) &nbsp;·&nbsp; CPA Australia (2011) &nbsp;·&nbsp; B.Com Honours, Delhi University</div>
+        <div class="tl-desc">Chartered Accountant and CPA-qualified with a foundation in external audit at KPMG Dubai and credit risk analysis at Commercial Bank of Dubai. Full professional finance lifecycle from assurance through to CFO advisory.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CERTIFICATIONS
+══════════════════════════════════════════════ -->
+<section class="certs" id="certifications">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Certifications &amp; Credentials</span>
+    </div>
+    <h2 class="section-title">Formally Qualified, Continuously Learning</h2>
+    <p class="section-desc">Chartered Accountant and CPA-qualified, with an Honours degree in Commerce and ongoing professional development across AI-assisted finance, enterprise systems, and analytics.</p>
+
+    <div class="certs-grid">
+      <div class="cert-card fade-in">
+        <div class="cert-seal">CA</div>
+        <div class="cert-title">Chartered Accountant</div>
+        <div class="cert-issuer">Institute of Chartered Accountants of India (ICAI)</div>
+        <div class="cert-meta">Qualified 2004</div>
+      </div>
+
+      <div class="cert-card fade-in fade-in-delay blue-edge">
+        <div class="cert-seal">CPA</div>
+        <div class="cert-title">CPA Australia</div>
+        <div class="cert-issuer">Certified Practising Accountant — Australia</div>
+        <div class="cert-meta">Qualified 2011</div>
+      </div>
+
+      <div class="cert-card fade-in fade-in-delay-2 teal-edge">
+        <div class="cert-seal">B.Com</div>
+        <div class="cert-title">Bachelor of Commerce (Honours)</div>
+        <div class="cert-issuer">Delhi University</div>
+        <div class="cert-meta">Degree · Commerce</div>
+      </div>
+
+      <div class="cert-card fade-in">
+        <div class="cert-seal">SAP</div>
+        <div class="cert-title">SAP Business ByDesign — Implementation</div>
+        <div class="cert-issuer">Delivered two full ERP implementations (V-ZUG APAC &amp; Beston Global)</div>
+        <div class="cert-meta">Applied Expertise</div>
+      </div>
+
+      <div class="cert-card fade-in fade-in-delay blue-edge">
+        <div class="cert-seal">⚡</div>
+        <div class="cert-title">Oracle Hyperion — Group Consolidation</div>
+        <div class="cert-issuer">Multi-subsidiary consolidation implementation at Emaar Properties</div>
+        <div class="cert-meta">Applied Expertise</div>
+      </div>
+
+      <div class="cert-card fade-in fade-in-delay-2 teal-edge">
+        <div class="cert-seal">AI</div>
+        <div class="cert-title">AI-Assisted Finance &amp; Prompt Engineering</div>
+        <div class="cert-issuer">Self-directed program — Claude, Cursor, Replit, Emergent, Perplexity</div>
+        <div class="cert-meta">Continuous · 2024–Present</div>
+      </div>
+    </div>
+
+    <p style="margin-top:28px;font-size:13px;color:var(--text-muted);text-align:center;">
+      Full list of certifications, endorsements and professional development available on
+      <a href="https://www.linkedin.com/in/vinesh-narula-profile/" target="_blank" rel="noopener">LinkedIn</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CONTACT / CTA — CONVERSION-ORIENTED
+══════════════════════════════════════════════ -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="cta-badge">
+      <span class="avail-pulse"></span>
+      <span>Currently Accepting New Engagements</span>
+    </div>
+
+    <h2>Let's Build Your Next<br>AI-Assisted Finance Workflow</h2>
+    <p>Whether you need a senior finance leader, an AI-assisted reporting overhaul, a 1:1 coaching partner, or a short consulting engagement — the next step is a 30-minute conversation. No obligation, no pitch deck.</p>
+
+    <div class="offers-grid">
+      <div class="offer-card">
+        <div class="offer-icon">🎯</div>
+        <div class="offer-title">AI Consulting</div>
+        <div class="offer-desc">Diagnose your finance function, identify AI-ready workflows, and deliver a working prototype in 4–6 weeks.</div>
+        <div class="offer-tag">For CFOs &amp; Heads of Finance</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">🧑‍🏫</div>
+        <div class="offer-title">AI Coaching</div>
+        <div class="offer-desc">1:1 coaching for finance professionals — from prompt fundamentals to building your first automation in Cursor or Claude.</div>
+        <div class="offer-tag">For Individuals &amp; Teams</div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-icon">💼</div>
+        <div class="offer-title">Finance Leadership</div>
+        <div class="offer-desc">Finance Director · Head of Finance · Head of FP&amp;A mandates — permanent or interim, Melbourne or remote.</div>
+        <div class="offer-tag">Full-time &amp; Contract</div>
+      </div>
+    </div>
+
+    <div class="cta-btns">
+      <a href="#" data-open-booking class="btn-cta-primary">
+        Book a 30-Min Discovery Call →
+      </a>
+      <a href="https://www.linkedin.com/in/vinesh-narula-profile/" target="_blank" rel="noopener" class="btn-cta-ghost">
+        Message on LinkedIn ↗
+      </a>
+    </div>
+
+    <div class="cta-trust">
+      <div class="trust-item">
+        <span class="trust-icon">✓</span>
+        <span>20+ years finance leadership</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">✓</span>
+        <span>CA · CPA qualified</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">✓</span>
+        <span>Free 30-min intro call</span>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">✓</span>
+        <span>Melbourne-based · Work globally</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <span><strong>Vinnesh Narrula</strong></span>
+  <div class="footer-dot"></div>
+  <span>CA · CPA</span>
+  <div class="footer-dot"></div>
+  <span>Finance Director &amp; AI Practitioner</span>
+  <div class="footer-dot"></div>
+  <span>Melbourne, VIC</span>
+  <div class="footer-dot"></div>
+  <span>© 2026</span>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     BOOKING MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close booking form">✕</button>
+
+    <!-- FORM VIEW -->
+    <div class="modal-form-view" id="modal-form-view">
+      <div class="modal-head">
+        <div class="modal-eyebrow">Free · 30 Minutes · No Obligation</div>
+        <h3 id="booking-title">Book a Discovery Call</h3>
+        <p class="modal-sub">Pick a date and time that works — you'll get a calendar invite within a few hours of booking.</p>
+      </div>
+
+      <form class="modal-body" id="booking-form" name="discovery-call" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="discovery-call" />
+        <input type="hidden" name="subject" value="New Discovery Call Request — vn-ai-portfolio" />
+        <div class="bot-hp">
+          <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bf-name">Full Name <span class="req">*</span></label>
+            <input id="bf-name" type="text" name="name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="bf-email">Email <span class="req">*</span></label>
+            <input id="bf-email" type="email" name="email" required autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bf-phone">Phone <span class="req">*</span></label>
+            <input id="bf-phone" type="tel" name="phone" required autocomplete="tel" placeholder="+61 4xx xxx xxx" pattern="[+0-9\s()\-]{6,}" title="Enter a valid phone number — digits, spaces, +, -, ( ) allowed (min 6 chars)." />
+          </div>
+          <div class="field">
+            <label for="bf-company">Company / Org</label>
+            <input id="bf-company" type="text" name="company" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bf-role">Your Role</label>
+            <input id="bf-role" type="text" name="role" placeholder="e.g. CFO, Finance Manager" />
+          </div>
+          <div class="field">
+            <label for="bf-topic">Topic</label>
+            <select id="bf-topic" name="topic">
+              <option value="AI Consulting">AI Consulting</option>
+              <option value="AI Coaching">AI Coaching</option>
+              <option value="Finance Leadership Role">Finance Leadership Role</option>
+              <option value="General Chat">General Chat</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Preferred Date <span class="req">*</span></label>
+          <div class="cal-picker" id="cal-picker">
+            <div class="cal-head">
+              <div class="cal-title" id="cal-title">Month Year</div>
+              <div class="cal-nav">
+                <button type="button" id="cal-prev" aria-label="Previous month">‹</button>
+                <button type="button" id="cal-next" aria-label="Next month">›</button>
+              </div>
+            </div>
+            <div class="cal-dow">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <div class="cal-selected" id="cal-selected">No date selected yet — pick a day above.</div>
+          </div>
+          <input type="hidden" id="bf-date" name="preferred_date" required />
+        </div>
+
+        <div class="field">
+          <label>Preferred Time Slot <span class="req">*</span></label>
+          <div class="slot-grid" id="slot-grid">
+            <button type="button" class="slot-btn" data-time="09:00">9:00 AM</button>
+            <button type="button" class="slot-btn" data-time="10:00">10:00 AM</button>
+            <button type="button" class="slot-btn" data-time="11:00">11:00 AM</button>
+            <button type="button" class="slot-btn" data-time="13:00">1:00 PM</button>
+            <button type="button" class="slot-btn" data-time="14:00">2:00 PM</button>
+            <button type="button" class="slot-btn" data-time="15:00">3:00 PM</button>
+            <button type="button" class="slot-btn" data-time="16:00">4:00 PM</button>
+            <button type="button" class="slot-btn" data-time="17:00">5:00 PM</button>
+          </div>
+          <input type="hidden" name="preferred_time" id="bf-time" required />
+          <input type="hidden" name="timezone" id="bf-tz" />
+          <div class="tz-hint" id="tz-hint">Times shown in Melbourne (AEST/AEDT). Your timezone is auto-detected.</div>
+        </div>
+
+        <div class="field">
+          <label for="bf-notes">Brief Context (optional)</label>
+          <textarea id="bf-notes" name="notes" placeholder="One or two lines about what you'd like to discuss."></textarea>
+        </div>
+
+        <div class="form-error" id="form-error"></div>
+
+        <button type="submit" class="modal-submit" id="submit-btn">Request Discovery Call →</button>
+
+        <p class="modal-footnote">By submitting, you agree to be contacted by email to confirm the time. You'll receive a calendar invite within a few hours.</p>
+      </form>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="modal-success" id="modal-success-view">
+      <div class="success-check">✓</div>
+      <h4>Request received — thanks!</h4>
+      <p>You'll receive a calendar invite confirming this slot. In the meantime, add it to your calendar so it's locked in:</p>
+
+      <div class="summary-box" id="summary-box"></div>
+
+      <div class="cal-btns">
+        <a href="#" class="cal-btn" id="google-cal" target="_blank" rel="noopener">📅 Google Calendar</a>
+        <a href="#" class="cal-btn" id="ics-download" download="discovery-call.ics">⤓ Download .ics</a>
+      </div>
+
+      <button type="button" class="success-done" id="success-done">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     SCROLL FADE-IN
+══════════════════════════════════════════════ -->
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+
+<!-- ══════════════════════════════════════════════
+     BOOKING MODAL LOGIC
+══════════════════════════════════════════════ -->
+<script>
+  (function () {
+    const overlay     = document.getElementById('booking-modal');
+    const formView    = document.getElementById('modal-form-view');
+    const successView = document.getElementById('modal-success-view');
+    const form        = document.getElementById('booking-form');
+    const closeBtn    = document.getElementById('modal-close');
+    const doneBtn     = document.getElementById('success-done');
+    const slotGrid    = document.getElementById('slot-grid');
+    const timeInput   = document.getElementById('bf-time');
+    const tzInput     = document.getElementById('bf-tz');
+    const tzHint      = document.getElementById('tz-hint');
+    const dateInput   = document.getElementById('bf-date');
+    const errorBox    = document.getElementById('form-error');
+    const submitBtn   = document.getElementById('submit-btn');
+
+    // Date bounds: tomorrow → +60 days. Weekends shown but disabled.
+    const today  = new Date(); today.setHours(0, 0, 0, 0);
+    const minD   = new Date(today.getTime() + 24 * 3600 * 1000);
+    const maxD   = new Date(today.getTime() + 60 * 24 * 3600 * 1000);
+    const pad    = (n) => String(n).padStart(2, '0');
+    const fmtDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+    // Inline calendar (appointment-setter picker)
+    const calGrid     = document.getElementById('cal-grid');
+    const calTitle    = document.getElementById('cal-title');
+    const calPrev     = document.getElementById('cal-prev');
+    const calNext     = document.getElementById('cal-next');
+    const calSelected = document.getElementById('cal-selected');
+    let viewY = minD.getFullYear();
+    let viewM = minD.getMonth();
+    const maxY = maxD.getFullYear();
+    const maxMo = maxD.getMonth();
+    const minY = minD.getFullYear();
+    const minMo = minD.getMonth();
+
+    function atMonthStart(y, m) { return new Date(y, m, 1); }
+    function renderCalendar() {
+      calTitle.textContent = `${MONTH_NAMES[viewM]} ${viewY}`;
+      calPrev.disabled = (viewY < minY) || (viewY === minY && viewM <= minMo);
+      calNext.disabled = (viewY > maxY) || (viewY === maxY && viewM >= maxMo);
+
+      calGrid.innerHTML = '';
+      const first = atMonthStart(viewY, viewM);
+      const offset = first.getDay(); // Sunday = 0
+      const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        calGrid.appendChild(empty);
+      }
+      const todayStr = fmtDay(today);
+      const selected = dateInput.value;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-day';
+        cell.textContent = d;
+        const dt = new Date(viewY, viewM, d);
+        const dtStr = fmtDay(dt);
+        const dow = dt.getDay();
+        const outOfRange = dt < minD || dt > maxD;
+        const isWeekend = dow === 0 || dow === 6;
+        if (outOfRange || isWeekend) {
+          cell.classList.add('disabled');
+          cell.disabled = true;
+          cell.setAttribute('aria-disabled', 'true');
+          if (isWeekend && !outOfRange) cell.title = 'Weekends unavailable';
+        } else {
+          cell.setAttribute('aria-label', dtStr);
+          cell.addEventListener('click', () => selectDate(dtStr));
+        }
+        if (dtStr === todayStr) cell.classList.add('today');
+        if (dtStr === selected) cell.classList.add('active');
+        calGrid.appendChild(cell);
+      }
+    }
+    function selectDate(dtStr) {
+      dateInput.value = dtStr;
+      const d = new Date(dtStr + 'T00:00:00');
+      calSelected.innerHTML = `Selected: <b>${d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</b>`;
+      renderCalendar();
+    }
+    calPrev.addEventListener('click', () => {
+      if (calPrev.disabled) return;
+      viewM--; if (viewM < 0) { viewM = 11; viewY--; }
+      renderCalendar();
+    });
+    calNext.addEventListener('click', () => {
+      if (calNext.disabled) return;
+      viewM++; if (viewM > 11) { viewM = 0; viewY++; }
+      renderCalendar();
+    });
+    renderCalendar();
+
+    // Auto-detect timezone
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      tzInput.value = tz;
+      if (tz && tz !== 'Australia/Melbourne') {
+        tzHint.textContent = `Times shown in Melbourne (AEST/AEDT). Your timezone: ${tz} — noted for the confirmation email.`;
+      }
+    } catch (e) { /* ignore */ }
+
+    // Slot selection
+    slotGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.slot-btn');
+      if (!btn) return;
+      slotGrid.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      timeInput.value = btn.dataset.time;
+    });
+
+    // Open / close
+    function openModal() {
+      overlay.classList.add('open');
+      formView.style.display = 'block';
+      successView.classList.remove('show');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('bf-name').focus(), 80);
+    }
+    function closeModal() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    closeBtn.addEventListener('click', closeModal);
+    doneBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+    });
+
+    // Wire triggers
+    document.querySelectorAll('[data-open-booking]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal();
+      });
+    });
+
+    // Calendar link helpers
+    function buildIcs({ title, description, startLocal, endLocal, organizerEmail }) {
+      // startLocal/endLocal: "YYYYMMDDTHHMMSS" (floating, no TZ) — Melbourne local
+      const uid = `${Date.now()}-${Math.random().toString(36).slice(2)}@vn-ai-portfolio`;
+      const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n');
+      const body = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Vinnesh Narrula//Discovery Call//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:REQUEST',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '').slice(0, 15)}Z`,
+        `DTSTART;TZID=Australia/Melbourne:${startLocal}`,
+        `DTEND;TZID=Australia/Melbourne:${endLocal}`,
+        `SUMMARY:${esc(title)}`,
+        `DESCRIPTION:${esc(description)}`,
+        organizerEmail ? `ORGANIZER;CN=Vinnesh Narrula:mailto:${organizerEmail}` : '',
+        'STATUS:TENTATIVE',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(Boolean).join('\r\n');
+      return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body);
+    }
+
+    function toLocalStamp(dateStr, timeStr) {
+      // dateStr: YYYY-MM-DD; timeStr: HH:MM → returns YYYYMMDDTHHMMSS
+      const [y, m, d] = dateStr.split('-');
+      const [hh, mm]  = timeStr.split(':');
+      return `${y}${m}${d}T${hh}${mm}00`;
+    }
+    function addMinutes(timeStr, mins) {
+      const [h, m] = timeStr.split(':').map(Number);
+      const total  = h * 60 + m + mins;
+      return `${pad(Math.floor(total / 60) % 24)}:${pad(total % 60)}`;
+    }
+
+    function buildGoogleCalUrl({ title, description, dateStr, startTime, endTime }) {
+      const start = toLocalStamp(dateStr, startTime);
+      const end   = toLocalStamp(dateStr, endTime);
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: title,
+        details: description,
+        dates: `${start}/${end}`,
+        ctz: 'Australia/Melbourne'
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function prettyDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    function prettyTime(timeStr) {
+      const [h, m] = timeStr.split(':').map(Number);
+      const suffix = h >= 12 ? 'PM' : 'AM';
+      const hr     = ((h + 11) % 12) + 1;
+      return `${hr}:${pad(m)} ${suffix} AEST/AEDT`;
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+    }
+    function clearError() { errorBox.classList.remove('show'); }
+
+    // Submit via AJAX to Netlify Forms
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      if (!dateInput.value) {
+        showError('Please pick a date from the calendar.');
+        return;
+      }
+      if (!timeInput.value) {
+        showError('Please pick a preferred time slot.');
+        return;
+      }
+
+      const name     = form.name.value.trim();
+      const email    = form.email.value.trim();
+      const dateStr  = form.preferred_date.value;
+      const timeStr  = timeInput.value;
+      const topic    = form.topic.value;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        });
+
+        if (!res.ok) throw new Error('Submission failed (' + res.status + ').');
+
+        // Build calendar links for the success view
+        const endTimeStr = addMinutes(timeStr, 30);
+        const title = `Discovery Call — Vinnesh Narrula & ${name}`;
+        const description = `30-minute discovery call.\n\nTopic: ${topic}\nRequested by: ${name} (${email})\n\nYou'll receive a confirmation email with the final meeting link shortly.`;
+
+        document.getElementById('google-cal').href = buildGoogleCalUrl({
+          title, description, dateStr, startTime: timeStr, endTime: endTimeStr
+        });
+        document.getElementById('ics-download').href = buildIcs({
+          title, description,
+          startLocal: toLocalStamp(dateStr, timeStr),
+          endLocal:   toLocalStamp(dateStr, endTimeStr)
+        });
+
+        document.getElementById('summary-box').innerHTML = `
+          <div class="summary-row"><b>Name</b><span>${name}</span></div>
+          <div class="summary-row"><b>Date</b><span>${prettyDate(dateStr)}</span></div>
+          <div class="summary-row"><b>Time</b><span>${prettyTime(timeStr)}</span></div>
+          <div class="summary-row"><b>Duration</b><span>30 minutes</span></div>
+          <div class="summary-row"><b>Topic</b><span>${topic}</span></div>
+        `;
+
+        formView.style.display = 'none';
+        successView.classList.add('show');
+      } catch (err) {
+        showError('Something went wrong. Please try again or message on LinkedIn.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Discovery Call →';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
