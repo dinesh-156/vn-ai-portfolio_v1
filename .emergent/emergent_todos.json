@@ -1,0 +1,38 @@
+[
+  {
+    "content": "Phase 1: Get integration playbooks (Gemini Vision + Sarvam TTS)",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 1: Save Sarvam API key to backend .env",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 1: Build test_core.py covering OCR + translation + Sarvam TTS + FFmpeg video",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 1: Run POC on all 3 sample images and validate quality",
+    "status": "completed"
+  },
+  {
+    "content": "Phase 2: Get design guidelines from design_agent",
+    "status": "in_progress"
+  },
+  {
+    "content": "Phase 2: Build backend (FastAPI + MongoDB models + endpoints)",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: Build frontend (Dashboard, upload, editor, translations, audio, video, export)",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: All user stories covered in Development and testing",
+    "status": "pending"
+  },
+  {
+    "content": "Phase 2: End to End Testing using Testing Agent",
+    "status": "pending"
+  }
+]
