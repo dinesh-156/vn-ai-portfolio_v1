@@ -1,34 +1,16 @@
-.App-logo {
-    height: 40vmin;
+.App { min-height: 100vh; }
+
+.waveform-bar { background-color: hsl(var(--accent)); }
+
+/* Subtle paper grain overlay */
+.paper-grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
     pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.4'/></svg>");
+    opacity: 0.05;
+    mix-blend-mode: multiply;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
-
-.App-link {
-    color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
+.dark .paper-grain::before { opacity: 0.04; mix-blend-mode: screen; }
